@@ -1,0 +1,401 @@
+.contact {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 75px 0;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 40px;
+}
+
+.contact-info,
+.contact-form {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.contact h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #555;
+    margin: 14px 0;
+    font-size: 15px;
+}
+
+.about-title {
+    margin-top: 32px;
+}
+
+/* Checkout Summary Box inside Contact Info */
+.checkout-summary {
+    margin-top: 30px;
+    background: #f9fbf8;
+    border: 1px solid #dce8d9;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.checkout-summary h3 {
+    color: #2e7d32;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.checkout-item-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 14px;
+    color: #555;
+    border-bottom: 1px dashed #e2e2e2;
+}
+
+.discount-text {
+    color: #e67e22;
+}
+
+.checkout-total-line {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    margin-top: 6px;
+    font-size: 16px;
+    color: #2e7d32;
+}
+
+.empty-checkout-note {
+    font-size: 14px;
+    color: #777;
+}
+
+.empty-checkout-note a {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+/* Form Styles */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+form textarea {
+    resize: vertical;
+}
+
+/* Payment Method Radio Pills */
+.payment-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.payment-pill {
+    flex: 1;
+    min-width: 130px;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500 !important;
+    background: #fafafa;
+    transition: all 0.2s;
+}
+
+.payment-pill:hover {
+    border-color: #2e7d32;
+    background: #eef7ec;
+}
+
+form button {
+    border: none;
+    background: #2e7d32;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+}
+
+form button:hover {
+    background: #1f5e24;
+}
+
+/* Form Validation States */
+.form-group input.input-error,
+.form-group textarea.input-error {
+    border: 2px solid #e74c3c !important;
+    background-color: #fdf2f2;
+    animation: shake 0.35s ease-in-out;
+}
+
+.form-group input.input-success,
+.form-group textarea.input-success {
+    border: 2px solid #2ecc71 !important;
+    background-color: #f4fdf7;
+}
+
+/* Error Message Text & Animation */
+.error-msg {
+    color: #e74c3c;
+    font-size: 13px;
+    display: none;
+    margin-top: 5px;
+}
+
+.error-msg.visible {
+    display: block;
+    animation: fadeDown 0.25s ease forwards;
+}
+
+/* Success Box & Animation */
+.success-box {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    font-weight: 500;
+    text-align: center;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Keyframe Animations */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1000px) {
+    .contact {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Icons in contact info and payment pills */
+.contact-info .info-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-info .info-line .icon,
+.checkout-summary h3 .icon {
+    color: #2e7d32;
+}
+
+.payment-pill .icon {
+    color: #2e7d32;
+}
+
+
+/* ==========================
+   Contact animation
+   ========================== */
+
+/* Two panels rise in one after the other, then form fields follow */
+.contact-info {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s backwards;
+}
+
+.contact-form {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s backwards;
+}
+
+.contact-form form > * {
+    animation: riseIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.contact-form form > :nth-child(1) { animation-delay: 0.55s; }
+.contact-form form > :nth-child(2) { animation-delay: 0.62s; }
+.contact-form form > :nth-child(3) { animation-delay: 0.69s; }
+.contact-form form > :nth-child(4) { animation-delay: 0.76s; }
+.contact-form form > :nth-child(5) { animation-delay: 0.83s; }
+.contact-form form > :nth-child(6) { animation-delay: 0.90s; }
+
+/* Order summary lines appear one by one */
+.checkout-item-line,
+.checkout-total-line {
+    animation: riseIn 0.4s ease backwards;
+}
+
+.checkout-item-line:nth-child(1) { animation-delay: 0.05s; }
+.checkout-item-line:nth-child(2) { animation-delay: 0.10s; }
+.checkout-item-line:nth-child(3) { animation-delay: 0.15s; }
+.checkout-item-line:nth-child(4) { animation-delay: 0.20s; }
+.checkout-item-line:nth-child(5) { animation-delay: 0.25s; }
+.checkout-item-line:nth-child(6) { animation-delay: 0.30s; }
+.checkout-total-line { animation-delay: 0.35s; }
+
+/* Focus ring on inputs (they had none before) */
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="tel"]:focus,
+form textarea:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+/* Selected payment method */
+.payment-pill input {
+    accent-color: #2e7d32;
+}
+
+.payment-pill:has(input:checked) {
+    border-color: #2e7d32;
+    background: #eef7ec;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.15);
+}
+
+.payment-pill:has(input:checked) span {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+form button:active {
+    transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-info,
+    .contact-form,
+    .contact-form form > *,
+    .checkout-item-line,
+    .checkout-total-line {
+        animation: none;
+    }
+}
+
+
+/* ==========================
+   Contact animation, round 2
+   ========================== */
+
+/* Contact lines slide in one by one, then nudge on hover */
+.contact-info .info-line {
+    animation: slideInLeft 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    transition: transform 0.2s ease;
+}
+
+.contact-info .info-line:nth-of-type(1) { animation-delay: 0.45s; }
+.contact-info .info-line:nth-of-type(2) { animation-delay: 0.52s; }
+.contact-info .info-line:nth-of-type(3) { animation-delay: 0.59s; }
+.contact-info .info-line:nth-of-type(4) { animation-delay: 0.66s; }
+
+.contact-info .info-line:hover {
+    transform: translateX(5px);
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Payment icon pops when its option is chosen */
+.payment-pill:has(input:checked) .icon {
+    animation: pillPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pillPop {
+    0%   { transform: scale(0.6); }
+    100% { transform: scale(1); }
+}
+
+/* Success message check icon pops in */
+.success-box .icon {
+    width: 1.3em;
+    height: 1.3em;
+    animation: pillPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-info .info-line,
+    .payment-pill:has(input:checked) .icon,
+    .success-box .icon {
+        animation: none;
+    }
+
+    .contact-info .info-line:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================
+   Self-contained copies (so this page animates even if common.css is old)
+   ========================== */
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-header > * {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.page-header > :nth-child(1) { animation-delay: 0.05s; }
+.page-header > :nth-child(2) { animation-delay: 0.15s; }
+.page-header > :nth-child(3) { animation-delay: 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .page-header > * { animation: none; }
+}

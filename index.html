@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Store - Home</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/cart-highlight.css">
+</head>
+
+<body>
+
+<!-- ===== HEADER / NAVIGATION ===== -->
+<header>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="images\new_logo.png" alt="logo">Fruit Store
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" class="nav-login" id="nav-auth-link"><img class="icon" src="images/icons/user-green.svg" alt=""> Log in</a>
+            <a href="cart.html" class="cart"><img class="icon" src="images/icons/cart-white.svg" alt=""> Cart <span class="cart-count-badge">(0)</span></a>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO BANNER ===== -->
+<section class="hero">
+    <div class="hero-text">
+        <p class="tagline">FRESH • HEALTHY • DELICIOUS</p>
+        <h1>Fresh Fruits,<br>Fresh Life.</h1>
+        <p>Discover farm-fresh, organic fruits delivered straight to your doorstep in Phnom Penh.</p>
+        <div class="hero-buttons">
+            <a href="shop.html" class="button">Shop Now</a>
+            <a href="contact.html" class="button button-outline">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== POPULAR FRUITS ===== -->
+<section class="section">
+    <div class="section-heading">
+        <p>OUR FAVORITES</p>
+        <h2>Popular Fruits</h2>
+    </div>
+
+    <div class="fruit-grid">
+        <div class="fruit-card">
+            <img src="images\apple.jpg" alt="Apple">
+            <span class="rating"><img class="icon" src="images/icons/star-orange.svg" alt=""> 4.8</span>
+            <h3>Apple</h3>
+            <p>Fresh and crispy apples.</p>
+            <strong>$2.50 / kg</strong>
+            <button class="add-to-cart-btn" data-name="Apple" data-price="2.50">Add to Cart</button>
+        </div>
+
+        <div class="fruit-card">
+            <img src="images/banana.jpg" alt="Banana">
+            <span class="rating"><img class="icon" src="images/icons/star-orange.svg" alt=""> 4.7</span>
+            <h3>Banana</h3>
+            <p>Sweet and fresh bananas.</p>
+            <strong>$1.50 / kg</strong>
+            <button class="add-to-cart-btn" data-name="Banana" data-price="1.50">Add to Cart</button>
+        </div>
+
+        <div class="fruit-card">
+            <img src="images/mango.jpg" alt="Mango">
+            <span class="rating"><img class="icon" src="images/icons/star-orange.svg" alt=""> 4.9</span>
+            <h3>Mango</h3>
+            <p>Juicy and sweet mangoes.</p>
+            <strong>$2.00 / kg</strong>
+            <button class="add-to-cart-btn" data-name="Mango" data-price="2.00">Add to Cart</button>
+        </div>
+
+        <div class="fruit-card">
+            <img src="images/orange.jpg" alt="Orange">
+            <span class="rating"><img class="icon" src="images/icons/star-orange.svg" alt=""> 4.8</span>
+            <h3>Orange</h3>
+            <p>Fresh and delicious oranges.</p>
+            <strong>$2.50 / kg</strong>
+            <button class="add-to-cart-btn" data-name="Orange" data-price="2.50">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="view-all-container">
+        <a href="shop.html" class="button button-outline">View All 12 Fruits →</a>
+    </div>
+</section>
+
+<!-- <section class="promo-banner">
+    <div class="promo-content">
+        <p class="tagline">LIMITED TIME OFFER</p>
+        <h2>Get 10% Off Your First Order!</h2>
+        <p>Use promo code <strong>FRESH10</strong> at checkout, plus enjoy free delivery on orders over $15.00.</p>
+        <a href="shop.html" class="button">Claim Offer Now</a>
+    </div>
+</section> -->
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why">
+    <div class="section-heading">
+        <p>WHY FRUIT STORE</p>
+        <h2>Why Choose Us?</h2>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <span><img class="icon" src="images/icons/leaf-green.svg" alt=""></span>
+            <h3>Fresh & Quality</h3>
+            <p>Hand-picked fresh fruits sourced daily from trusted local farms.</p>
+        </div>
+
+        <div class="feature">
+            <span><img class="icon" src="images/icons/truck-green.svg" alt=""></span>
+            <h3>Fast Delivery</h3>
+            <p>Same-day delivery across Phnom Penh. Free on orders over $15.</p>
+        </div>
+
+        <div class="feature">
+            <span><img class="icon" src="images/icons/wallet-green.svg" alt=""></span>
+            <h3>Affordable</h3>
+            <p>Premium quality fruits at honest, everyday market prices.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER (same on every page) ===== -->
+<footer>
+    <div class="footer_container">
+        <div class="footer">
+            <div class="footer-header-1">
+                <h2>About</h2>
+                <a href="index.html">About Us</a>
+                <a href="shop.html">Our Products</a>
+                <a href="contact.html">Privacy Policy</a>
+            </div>
+            <div class="footer-header-2">
+                <h2>Contact Us</h2>
+                <p>Phone Number: +855 87 203 696</p>
+                <a href="mailto:Fruitshop@gmail.com">Email: Fruitshop@gmail.com</a>
+                <a href="https://t.me/sakkana98713" target="_blank" rel="noopener">Telegram: @Fruit_shop_kh</a>
+            </div>
+            <div class="footer-header-3">
+                <h2>Social Media</h2>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+                    <img src="images/facebook.png" alt="facebook">Facebook
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener">
+                    <img src="images/youtube.png" alt="youtube">Youtube
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                    <img src="images/instagram.png" alt="instagram">Instagram
+                </a>
+            </div>
+            <h2 id="copyright">© Copyright 2026 Fruit Store. All Rights Reserved.</h2>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== SCRIPTS (order matters: shared files first, page-specific file last) ===== -->
+<script src="js/common.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/form-validation.js"></script>
+<script src="js/shop-filters.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/home-animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Store - Cart</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/cart-highlight.css">
+</head>
+
+<body>
+
+<!-- ===== HEADER / NAVIGATION ===== -->
+<header>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="images\new_logo.png" alt="logo">Fruit Store
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" class="nav-login" id="nav-auth-link"><img class="icon" src="images/icons/user-green.svg" alt=""> Log in</a>
+            <a href="cart.html" class="cart active"><img class="icon" src="images/icons/cart-white.svg" alt=""> Cart <span class="cart-count-badge">(0)</span></a>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== PAGE TITLE BANNER ===== -->
+<section class="page-header">
+    <p>YOUR SELECTION</p>
+    <h1>Shopping Cart</h1>
+    <span>Review your fruits before ordering.</span>
+</section>
+
+<!-- ===== CART (filled in by js/cart.js) ===== -->
+<section class="section">
+    <div class="cart-box">
+        <!-- Free Delivery Progress Bar -->
+        <div id="free-delivery-banner" class="delivery-progress-box">
+            <p id="delivery-status-text">Add <strong>$15.00</strong> more for FREE delivery!</p>
+            <div class="progress-bar-bg">
+                <div id="delivery-progress-fill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <div id="cart-items">
+            <!-- Items loaded dynamically via JS -->
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="promo-box">
+            <input type="text" id="promo-input" placeholder="Promo code (Try: FRESH10)">
+            <button type="button" id="apply-promo-btn" class="button button-outline">Apply</button>
+        </div>
+        <small id="promo-msg" class="promo-feedback"></small>
+
+        <hr>
+
+        <div class="cart-summary-details">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row discount-row hidden" id="discount-row">
+                <span>Discount (FRESH10 - 10%):</span>
+                <span id="cart-discount">-$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span><img class="icon" src="images/icons/truck-green.svg" alt=""> Delivery Fee:</span>
+                <span id="cart-delivery">$0.00</span>
+            </div>
+        </div>
+
+        <div class="cart-total-row">
+            <span>Total (USD):</span>
+            <span id="cart-total">$0.00</span>
+        </div>
+
+        <div class="cart-khr-row">
+            <span>Total in Riel (KHR):</span>
+            <span id="cart-total-khr">0 ៛</span>
+        </div>
+
+        <div class="cart-actions">
+            <button id="clear-cart-btn" class="button button-outline">Clear Cart</button>
+            <a href="contact.html" class="button">Proceed to Checkout</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER (same on every page) ===== -->
+<footer>
+    <div class="footer_container">
+        <div class="footer">
+            <div class="footer-header-1">
+                <h2>About</h2>
+                <a href="index.html">About Us</a>
+                <a href="shop.html">Our Products</a>
+                <a href="contact.html">Privacy Policy</a>
+            </div>
+            <div class="footer-header-2">
+                <h2>Contact Us</h2>
+                <p>Phone Number: +855 87 203 696</p>
+                <a href="mailto:Fruitshop@gmail.com">Email: Fruitshop@gmail.com</a>
+                <a href="https://t.me/sakkana98713" target="_blank" rel="noopener">Telegram: @Fruit_shop_kh</a>
+            </div>
+            <div class="footer-header-3">
+                <h2>Social Media</h2>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+                    <img src="images/facebook.png" alt="facebook">Facebook
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener">
+                    <img src="images/youtube.png" alt="youtube">Youtube
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                    <img src="images/instagram.png" alt="instagram">Instagram
+                </a>
+            </div>
+            <h2 id="copyright">© Copyright 2026 Fruit Store. All Rights Reserved.</h2>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== SCRIPTS (order matters: shared files first, page-specific file last) ===== -->
+<script src="js/common.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/form-validation.js"></script>
+<script src="js/shop-filters.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

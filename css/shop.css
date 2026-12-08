@@ -1,0 +1,363 @@
+/* Shop Search, Filter & Sort Controls */
+.shop-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 35px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-box {
+    flex: 1;
+    min-width: 240px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #2e7d32;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #eef7ec;
+    color: #2e7d32;
+    border: 1px solid transparent;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #2e7d32;
+    color: white;
+}
+
+.sort-box select {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Fruit Grid */
+.fruit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.fruit-card {
+    background: white;
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.fruit-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.fruit-card img:not(.icon) {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.rating {
+    display: block;
+    color: #e67e22;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fruit-card h3 {
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.fruit-card p {
+    color: #777;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.fruit-card strong {
+    display: block;
+    color: #e67e22;
+    margin: 10px 0 14px;
+    font-size: 17px;
+}
+
+.fruit-card button {
+    width: 100%;
+    border: none;
+    background: #2e7d32;
+    color: white;
+    padding: 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: auto;
+    transition: background 0.2s;
+}
+
+.fruit-card button:hover {
+    background: #1f5e24;
+}
+
+.no-results {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 12px;
+    color: #666;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1000px) {
+    .fruit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .fruit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Search icon */
+.search-box {
+    position: relative;
+}
+
+.search-box .icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+}
+
+.search-box input {
+    padding-left: 40px;
+}
+
+
+/* ==========================
+   Shop animation
+   ========================== */
+
+/* Toolbar slides in after the banner */
+.shop-controls {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s backwards;
+}
+
+/* After a card has revealed, hover lift stays snappy (no stagger delay) */
+.fruit-card.reveal.in {
+    transition:
+        opacity 0.6s ease var(--reveal-delay, 0s),
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Cards re-enter in a quick wave when you search, filter or sort */
+.fruit-card.shuffle {
+    animation: cardShuffle 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 0.04s) backwards;
+}
+
+@keyframes cardShuffle {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Filter pill: soft press */
+.filter-btn:active {
+    transform: scale(0.95);
+}
+
+.sort-box select:focus {
+    border-color: #2e7d32;
+}
+
+/* "No results" message fades in when it appears */
+.no-results {
+    animation: riseIn 0.4s ease backwards;
+}
+
+/* Add to cart confirmation */
+.fruit-card button:active {
+    transform: scale(0.97);
+}
+
+.fruit-card button.added {
+    background: #1f5e24;
+    animation: addedPop 0.4s ease;
+}
+
+@keyframes addedPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-controls,
+    .fruit-card.shuffle,
+    .no-results,
+    .fruit-card button.added {
+        animation: none;
+    }
+}
+
+
+/* ==========================
+   Shop animation, round 2
+   ========================== */
+
+/* Photo zooms inside its rounded frame on hover */
+.card-img {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.card-img img {
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.fruit-card:hover .card-img img {
+    transform: scale(1.08);
+}
+
+/* Star gives a little wiggle on hover */
+.fruit-card:hover .rating .icon {
+    animation: starWiggle 0.5s ease;
+}
+
+@keyframes starWiggle {
+    0%   { transform: rotate(0) scale(1); }
+    30%  { transform: rotate(-18deg) scale(1.25); }
+    60%  { transform: rotate(12deg) scale(1.25); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+/* Dot that flies from the button to the cart */
+.fly-dot {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e67e22;
+    box-shadow: 0 2px 8px rgba(230, 126, 34, 0.5);
+    z-index: 9998;
+    pointer-events: none;
+    transition: transform 0.7s cubic-bezier(0.5, -0.15, 0.75, 0.55), opacity 0.7s ease;
+}
+
+/* Cart button bumps when the dot lands */
+.cart.bump {
+    animation: cartBump 0.4s ease;
+}
+
+@keyframes cartBump {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-img img,
+    .fruit-card:hover .rating .icon,
+    .cart.bump {
+        animation: none;
+        transition: none;
+    }
+
+    .fruit-card:hover .card-img img {
+        transform: none;
+    }
+}
+
+
+/* ==========================
+   Self-contained copies (so this page animates even if common.css is old)
+   ========================== */
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-header > * {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.page-header > :nth-child(1) { animation-delay: 0.05s; }
+.page-header > :nth-child(2) { animation-delay: 0.15s; }
+.page-header > :nth-child(3) { animation-delay: 0.25s; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+        opacity 0.6s ease var(--reveal-delay, 0s),
+        transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-header > * { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+}

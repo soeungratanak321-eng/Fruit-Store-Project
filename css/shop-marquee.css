@@ -1,0 +1,123 @@
+/* ==============================================================
+   css/shop-marquee.css - scrolling text chips + fruit photos inside the shop page banner
+   HTML: <div class="header-marquee"> inside <section class="page-header page-header-marquee"> (shop.html)
+   JS:   js/shop-marquee.js repeats the items and sets --marquee-duration
+   ============================================================== */
+
+/* ---- Banner: clip the full-width strips, keep a little room under them ---- */
+.page-header.page-header-marquee {
+    overflow: hidden;
+    padding-bottom: 36px;
+}
+
+/* ---- Make the strips as wide as the whole screen (the banner text stays centered) ---- */
+.header-marquee {
+    width: 100vw;
+    margin: 36px calc(50% - 50vw) 0;
+}
+
+/* One strip. Edges fade into the banner so items do not pop in / out. */
+.marquee {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee + .marquee {
+    margin-top: 14px;
+}
+
+/* The moving row. It holds the items twice, so sliding it by -50% loops with no jump. */
+.marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+}
+
+.marquee-track > * {
+    flex: 0 0 auto;
+    margin-right: 16px;   /* spacing lives on the items (not "gap") so the -50% loop is exact */
+}
+
+/* Photos scroll the opposite way */
+.marquee-reverse .marquee-track {
+    animation-direction: reverse;
+}
+
+/* Hover to pause */
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ---- Text row: white chips with a yellow dot ----
+   (chips are <strong class="marquee-chip">, not <span>, so the banner subtitle styles do not leak in) */
+.marquee-text .marquee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.15);
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.marquee-text .marquee-chip::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f9c80e;   /* yellow dot */
+}
+
+/* ---- Photo row: white-framed photos, tilted left / right alternately ---- */
+.marquee-photos {
+    padding: 14px 0;       /* room so tilted photos and shadows are not cut off */
+}
+
+.marquee-photos img {
+    width: 150px;
+    height: 104px;
+    object-fit: cover;
+    border: 4px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    transform: rotate(-3deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.marquee-photos img:nth-child(even) {
+    transform: rotate(3deg) translateY(-6px);
+}
+
+/* Hover: the photo straightens up and pops out (the strip is paused by the rule above) */
+.marquee-photos img:hover {
+    transform: rotate(0) scale(1.15);
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.22);
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .header-marquee { margin-top: 26px; }
+    .marquee-photos img { width: 110px; height: 78px; }
+    .marquee-text .marquee-chip { font-size: 12px; padding: 7px 14px; }
+}
+
+/* Reduced motion: no animation, the strips can be scrolled by hand instead */
+@media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; }
+    .marquee-track { animation: none; }
+}
